@@ -13,4 +13,5 @@
 
 간단한 gradle 프로젝트를 만든 후, 아래와 같은 proto buffer를 정의하는 proto 파일을 만들고 빌드하여 .jar 파일을 만들어 사용하고자 하는 프로젝트에 .jar 파일을 포함하여 사용할 수 있다.
 https://github.com/ssu-commerce/book-server/pull/19/files#diff-5ab77736f2a2296b08772d13a5a54c1e9d584d88955a8dd2f23c4bd87f514e2e
+
 .jar 파일을 빌드하여 직접 모든 프로젝트에 포함하기엔 버전관리가 쉽지 않고, 매번 빌드하여 포함시켜줘야 하기 때문에 github에 배포한 이후 build.gradle에 포함하여 사용하도록 하는것이 편리하다.
