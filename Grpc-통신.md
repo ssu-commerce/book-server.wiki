@@ -12,7 +12,7 @@
 
 
 간단한 gradle 프로젝트를 만든 후, 아래와 같은 proto buffer를 정의하는 proto 파일을 만들고 빌드하여 .jar 파일을 만들어 사용하고자 하는 프로젝트에 .jar 파일을 포함하여 사용할 수 있다.
-https://github.com/ssu-commerce/book-server/pull/19/files#diff-5ab77736f2a2296b08772d13a5a54c1e9d584d88955a8dd2f23c4bd87f514e2e
+
 .jar 파일을 빌드하여 직접 모든 프로젝트에 포함하기엔 버전관리도 쉽지 않고, 귀찮은 점이 많기 때문에 github에 배포한 이후 build.gradle에 포함하여 사용하도록 하는것이 편리하다.
 
 syntax = "proto3";
@@ -37,6 +37,8 @@ message HelloReply {
 
 SayHello라는 rpc를 정의한다. HelloRequest를 보내고, HelloReply를 받는다. HelloRequest는 name이라는 string 타입을 둔다. 이 proto 파일을 포함하는 gradle 프로젝트를 빌드하여 github에 배포한 이후에 build.gradle에 dependency를 포함하여 주면 option에서 설정한 package 경로로 추가하여 사용할 수 있다.
 위의 예시를 바탕으로 BookList를 조회하는 API를 Order에서 grpc를 통해 호출해 보면 다음과 같이 사용할 수 있다.
+
+
 syntax = "proto3";
 
 import "google/protobuf/timestamp.proto";
