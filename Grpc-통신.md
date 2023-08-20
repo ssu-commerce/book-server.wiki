@@ -138,3 +138,6 @@ public class GrpcServerService extends GetBookListGrpc.GetBookListImplBase {
 
 server쪽에서는 book list를 조회하여 그 내용을 grpc로 전송한다. 이전에 proto 파일에서 정의했던 이름이 GetBookListGrpc를 상속받아 구현하게 된다.
 client쪽에서는 stub을 사용한다. stub은 StubComplier가 IDL을 기반으로 언어에 맞는 코드를 생성하며, Parameter 객체를 Message로 Marshalling/Unmarshalling하는 레이어이다. 서버와 클라이언트는 서로 다른 주소 공간을 사용 하므로 함수 호출에 사용된 매개 변수를 꼭 변환해줘야한다. 그렇지 않으면 메모리 매개 변수에 대한 포인터가 다른 데이터를 가리키게 된다.
+
+![image](https://github.com/ssu-commerce/book-server/assets/85390127/314a4101-cffc-40d1-8058-5904816ea364)
+위 사진은 order 서버로 GET요청을 보내면, grpc 통신을 통해 book에서 받아온 데이터를 보여주는 예시이다.
