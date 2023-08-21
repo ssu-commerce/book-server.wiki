@@ -70,5 +70,6 @@ feign client, Vuser per agent : 3000(MAX)
 
 위의 결과를 TPS와 MMT(Mean Test Time) 결과를 기준으로 비교해 보면 다음과 같다.
 ![image](https://github.com/ssu-commerce/book-server/assets/85390127/1b1a124f-72ce-4aca-9c39-a57457f5c380)
+
 둘 다 Vuser per agent 값이 102 였을 때 가장 효율적으로 동작하는듯 보였다. 값이 너무 올라가면 오히려 효율성이 감소하였다.
 또한, 모든 지표에서 grpc가 feign client에 비해 효율적인 것을 확인할 수 있다.
