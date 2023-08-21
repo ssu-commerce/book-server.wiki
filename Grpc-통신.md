@@ -17,66 +17,14 @@
 
 .jar 파일을 빌드하여 직접 모든 프로젝트에 포함하기엔 버전관리도 쉽지 않고, 귀찮은 점이 많기 때문에 github에 배포한 이후 build.gradle에 포함하여 사용하도록 하는것이 편리하다.
 
-syntax = "proto3";
+![image](https://github.com/ssu-commerce/book-server/assets/85390127/17860a24-a00f-4c4b-b4ba-50dc1fc85af3)
 
-option java_multiple_files = true;
-option java_package = "com.ssu.commerce.grpc";
-option java_outer_classname = "HelloWorldProto";
-
-
-service Simple {
-  rpc SayHello (HelloRequest) returns (HelloReply) {
-  }
-}
-
-message HelloRequest {
-  string name = 1;
-}
-
-message HelloReply {
-  string message = 1;
-}
 
 SayHello라는 rpc를 정의한다. HelloRequest를 보내고, HelloReply를 받는다. HelloRequest는 name이라는 string 타입을 둔다. 이 proto 파일을 포함하는 gradle 프로젝트를 빌드하여 github에 배포한 이후에 build.gradle에 dependency를 포함하여 주면 option에서 설정한 package 경로로 추가하여 사용할 수 있다.
 위의 예시를 바탕으로 BookList를 조회하는 API를 Order에서 grpc를 통해 호출해 보면 다음과 같이 사용할 수 있다.
 
+![image](https://github.com/ssu-commerce/book-server/assets/85390127/779f84e4-7c53-4481-b884-b4573dc1266e)
 
-syntax = "proto3";
-
-import "google/protobuf/timestamp.proto";
-
-option java_multiple_files = true;
-option java_package = "com.ssu.commerce.order.grpc";
-
-service GetBookList {
-  rpc GetBookList (BookListRequest) returns (BookListResponse) {
-
-  }
-}
-
-message BookListRequest {
-  optional string title = 1;
-  optional int64 categoryId = 2;
-  int32 pageNumber = 3;
-  int32 pageSize = 4;
-}
-
-message BookListResponse {
-  repeated BookDto bookList = 1;
-}
-
-message BookDto {
-  int64 id = 1;
-  string title = 2;
-  string content = 3;
-  string writer = 4;
-  int64 price = 5;
-  optional int64 ownerId = 6;
-  optional google.protobuf.Timestamp publishDate = 7;
-  string isbn = 8;
-  int64 maxBorrowDay = 9;
-  int64 categoryId = 10;
-}
 
 order 서버로 테스트 요청이 들어오게 되면 BookListRequest라는 request를 book 서버에 보내고, BookListResponse를 받게 된다. 여기서 optional 키워드는 값이 비어있을 수 있다는 뜻이다. repeated는 값이 반복될 수 있음, 즉 List를 의미한다.
 
