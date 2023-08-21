@@ -41,3 +41,34 @@ client쪽에서는 stub을 사용한다. stub은 StubComplier가 IDL을 기반�
 
 ![image](https://github.com/ssu-commerce/book-server/assets/85390127/314a4101-cffc-40d1-8058-5904816ea364)
 위 사진은 order 서버로 GET요청을 보내면, grpc 통신을 통해 book에서 받아온 데이터를 보여주는 예시이다.
+
+아래의 사진들은 ngrinder를 이용하여 테스트한 결과이다. Vuser per agent 값, 즉 트래픽을 증가시켜가며 비교한 결과이다.
+
+![image](https://github.com/ssu-commerce/book-server/assets/85390127/fe172ca4-0d09-4e73-8ef5-37353390539a)
+grpc, Vuser per agent : 1
+
+![image](https://github.com/ssu-commerce/book-server/assets/85390127/db80ff87-4e0a-4f42-a1eb-433463b2c592)
+feign client, Vuser per agent : 1
+
+![image](https://github.com/ssu-commerce/book-server/assets/85390127/5a805f83-f039-4fff-89ab-0e13c8cfb38d)
+grpc, Vuser per agent : 102
+
+![image](https://github.com/ssu-commerce/book-server/assets/85390127/9ea7a9ab-3d04-4493-8a2c-95e40b621991)
+feign client, Vuser per agent : 102
+
+![image](https://github.com/ssu-commerce/book-server/assets/85390127/4fe54f73-f666-448e-ad88-230456c21c16)
+grpc, Vuser per agent : 1000
+
+![image](https://github.com/ssu-commerce/book-server/assets/85390127/59315747-4f70-42e5-b307-22fa49d3bb4c)
+feign client, Vuser per agent : 1000
+
+![image](https://github.com/ssu-commerce/book-server/assets/85390127/b661c225-4137-4c5d-8562-18cb12aca074)
+grpc, Vuser per agent : 3000(MAX)
+
+![image](https://github.com/ssu-commerce/book-server/assets/85390127/91d9f297-8892-4a45-862c-a4a0de34ad70)
+feign client, Vuser per agent : 3000(MAX)
+
+위의 결과를 TPS와 MMT(Mean Test Time) 결과를 기준으로 비교해 보면 다음과 같다.
+![image](https://github.com/ssu-commerce/book-server/assets/85390127/1b1a124f-72ce-4aca-9c39-a57457f5c380)
+둘 다 Vuser per agent 값이 102 였을 때 가장 효율적으로 동작하는듯 보였다. 값이 너무 올라가면 오히려 효율성이 감소하였다.
+또한, 모든 지표에서 grpc가 feign client에 비해 효율적인 것을 확인할 수 있다.
