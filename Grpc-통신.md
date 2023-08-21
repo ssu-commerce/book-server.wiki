@@ -29,62 +29,12 @@ SayHello라는 rpc를 정의한다. HelloRequest를 보내고, HelloReply를 받
 order 서버로 테스트 요청이 들어오게 되면 BookListRequest라는 request를 book 서버에 보내고, BookListResponse를 받게 된다. 여기서 optional 키워드는 값이 비어있을 수 있다는 뜻이다. repeated는 값이 반복될 수 있음, 즉 List를 의미한다.
 
 grpc를 사용하기 위해서 client쪽의 service와, server쪽의 service 정의가 필요하다.
-@Service
-public class GrpcClientService {
 
-    @GrpcClient("getBookList")
-    private GetBookListGrpc.GetBookListBlockingStub grpcStub;
+![image](https://github.com/ssu-commerce/book-server/assets/85390127/ab52e1d0-ac3c-430f-8718-e88ed9f71014)
 
-    public BookListResponse sendMessageToGetBookList(final int id, final int size) {
-        BookListResponse response =  this.grpcStub.getBookList(BookListRequest.newBuilder().setPageNumber(id).setPageSize(size).build());
-        return response;
-    }
-}
+![image](https://github.com/ssu-commerce/book-server/assets/85390127/02f2e758-5443-4652-a561-b6b2e00f4018)
+![image](https://github.com/ssu-commerce/book-server/assets/85390127/4ff7ffda-02df-4dd4-8d22-1b3aabcff693)
 
-@GrpcService
-@Slf4j
-public class GrpcServerService extends GetBookListGrpc.GetBookListImplBase {
-
-    @Autowired
-    private BookService bookService;
-
-    @Override
-    public void getBookList(BookListRequest request, StreamObserver<BookListResponse> responseObserver) {
-
-        Page<BookDto> dto = bookService.getBookList(
-                GetBookListParamDto.builder()
-                        .pageable(
-                                PageRequest.of(request.getPageNumber(), request.getPageSize())
-                        ).build()
-        );
-
-        List<com.ssu.commerce.order.grpc.BookDto> grpcDtoList = new ArrayList<>();
-
-        for (BookDto list : dto.getContent()) {
-            grpcDtoList.add(
-                    com.ssu.commerce.order.grpc.BookDto.newBuilder()
-                            .setId(list.getId())
-                            .setTitle(list.getTitle())
-                            .setContent(list.getContent())
-                            .setWriter(list.getWriter())
-                            .setPrice(list.getPrice())
-                            .setIsbn(list.getIsbn())
-                            .setMaxBorrowDay(list.getMaxBorrowDay())
-                            .setCategoryId(list.getCategoryId())
-                            .build()
-            );
-        }
-
-        responseObserver.onNext(
-                BookListResponse.newBuilder()
-                        .addAllBookList(
-                                grpcDtoList
-                        )
-                .build()
-        );
-        responseObserver.onCompleted();
-    }
-}
 
 server쪽에서는 book list를 조회하여 그 내용을 grpc로 전송한다. 이전에 proto 파일에서 정의했던 이름이 GetBookListGrpc를 상속받아 구현하게 된다.
 client쪽에서는 stub을 사용한다. stub은 StubComplier가 IDL을 기반으로 언어에 맞는 코드를 생성하며, Parameter 객체를 Message로 Marshalling/Unmarshalling하는 레이어이다. 서버와 클라이언트는 서로 다른 주소 공간을 사용 하므로 함수 호출에 사용된 매개 변수를 꼭 변환해줘야한다. 그렇지 않으면 메모리 매개 변수에 대한 포인터가 다른 데이터를 가리키게 된다.
