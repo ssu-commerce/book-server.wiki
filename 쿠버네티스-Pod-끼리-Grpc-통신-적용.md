@@ -16,7 +16,7 @@
 ![image](https://github.com/ssu-commerce/book-server/assets/85390127/ea5a8515-6c22-4a11-ad14-a344fd04a7df)
 
 처음에는 address의 문제인 줄 알고, port를 바꿔도 보고, url을 dns나 ip로 바꿔보면서 계속했지만, 문제는 바뀌지 않았다.
-10시간의 삽질 끝에, 결국 찾아낸 실마리는 위의 에러 로그에 있는 이 내용이였다. : io.grpc.ClientStreamTracer$InternalLimitedInfoFactory
+10시간의 삽질 끝에, 결국 찾아낸 실마리는 위의 에러 로그에 있는 (io.grpc.ClientStreamTracer$InternalLimitedInfoFactory) 이 내용이였다. 
 해당하는 내용을 검색해 보니, build.gradle에 io.grpc:grpc-core 에 대한 의존성이 필요한 것을 알게 되어 추가하였다.
 로컬에서는 해당 의존성을 추가하지 않아도 정상적으로 동작되어 몰랐지만, 실제 쿠버네티스 환경에서 사용하기 위해서는 저 의존성이 필요한 듯 하다.
 
